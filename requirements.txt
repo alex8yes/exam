@@ -1,0 +1,11 @@
+# Capture d'écran
+Pillow>=10.0.0
+
+# OCR - Reconnaissance de texte
+pytesseract>=0.3.10
+
+# IA pour générer les réponses
+anthropic>=0.34.0
+
+# Utilitaires
+python-dotenv>=1.0.0
