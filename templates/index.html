@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto-QA - Assistant Intelligent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🤖</div>
+                <h1>Auto-QA</h1>
+            </div>
+
+            <div class="status-card">
+                <div class="status-indicator" id="status-indicator">
+                    <span class="status-dot"></span>
+                    <span id="status-text">Arrêté</span>
+                </div>
+                <div class="status-info">
+                    <div class="info-item">
+                        <span class="label">Questions détectées</span>
+                        <span class="value" id="questions-count">0</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Intervalle</span>
+                        <span class="value" id="scan-interval">3s</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="btn btn-primary" id="start-btn">
+                    <span class="btn-icon">▶</span>
+                    Démarrer
+                </button>
+                <button class="btn btn-secondary" id="stop-btn" disabled>
+                    <span class="btn-icon">⏸</span>
+                    Arrêter
+                </button>
+                <button class="btn btn-outline" id="process-once-btn">
+                    <span class="btn-icon">📸</span>
+                    Scan Unique
+                </button>
+                <button class="btn btn-outline" id="overlay-btn">
+                    <span class="btn-icon">🪟</span>
+                    Mode Overlay
+                </button>
+            </div>
+
+            <div class="footer">
+                <p>Auto-QA Assistant</p>
+                <p class="version">Version 1.0</p>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h2>Dashboard</h2>
+                <div class="header-actions">
+                    <button class="icon-btn" id="clear-btn" title="Effacer les résultats">
+                        🗑️
+                    </button>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <!-- Screenshot Preview -->
+                <div class="screenshot-section" id="screenshot-section" style="display: none;">
+                    <h3>Capture d'écran</h3>
+                    <div class="screenshot-container">
+                        <img id="screenshot-preview" src="" alt="Aperçu de l'écran">
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div class="results-section">
+                    <h3>Résultats</h3>
+                    <div id="results-container" class="results-container">
+                        <div class="empty-state">
+                            <div class="empty-icon">📋</div>
+                            <p>Aucun résultat pour le moment</p>
+                            <p class="empty-hint">Cliquez sur "Démarrer" ou "Scan Unique" pour commencer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

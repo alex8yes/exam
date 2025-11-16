@@ -12,6 +12,12 @@ Application automatique de détection et de réponse aux questions et textes à 
   - Les questions à choix multiples (QCM)
 - **Réponses IA** : Utilise Claude AI pour générer des réponses précises
 - **Multilingue** : Supporte français et anglais
+- **🌐 Interface Web Style Cluely** :
+  - Dashboard moderne avec thème sombre
+  - Overlay transparent et flottant
+  - Mise à jour en temps réel (WebSocket)
+  - Aperçu de captures d'écran
+  - Design minimaliste et discret
 
 ## 📋 Prérequis
 
@@ -67,7 +73,35 @@ ANTHROPIC_API_KEY=your_actual_api_key_here
 
 ## 💻 Utilisation
 
-### Mode automatique (surveillance continue)
+### 🌐 NOUVELLE : Interface Web (Recommandé)
+
+**Lancement rapide:**
+
+```bash
+./start_web.sh
+```
+
+Puis ouvrez votre navigateur sur **http://localhost:5000**
+
+**Deux modes disponibles:**
+
+1. **Dashboard complet** : http://localhost:5000
+   - Interface de contrôle complète
+   - Statistiques et historique
+   - Aperçu des captures d'écran
+
+2. **Mode Overlay flottant** : http://localhost:5000/overlay
+   - Fenêtre transparente et minimale
+   - Toujours visible au-dessus de tout
+   - Style Cluely - Design discret
+
+📖 **Guide complet** : Voir [WEB_README.md](WEB_README.md)
+
+---
+
+### 📟 Mode Terminal (Classique)
+
+#### Mode automatique (surveillance continue)
 
 Lance l'application qui surveille automatiquement l'écran:
 
@@ -80,7 +114,7 @@ L'application va :
 2. Détecter automatiquement les questions et textes à trou
 3. Afficher les réponses dans le terminal
 
-### Mode unique (scan manuel)
+#### Mode unique (scan manuel)
 
 Pour analyser l'écran une seule fois:
 
@@ -88,7 +122,7 @@ Pour analyser l'écran une seule fois:
 python main.py --once
 ```
 
-### Arrêter l'application
+#### Arrêter l'application
 
 Appuyez sur `Ctrl+C` pour arrêter la surveillance.
 

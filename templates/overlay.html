@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto-QA Overlay</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/overlay.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="overlay-container" id="overlay-container">
+        <!-- Barre de contrôle minimaliste -->
+        <div class="control-bar" id="control-bar">
+            <div class="control-left">
+                <span class="status-dot" id="overlay-status-dot"></span>
+                <span class="status-text" id="overlay-status-text">Prêt</span>
+            </div>
+            <div class="control-right">
+                <button class="control-btn" id="toggle-btn" title="Minimiser/Agrandir">─</button>
+                <button class="control-btn" id="close-btn" title="Fermer">✕</button>
+            </div>
+        </div>
+
+        <!-- Zone de résultats flottante -->
+        <div class="results-overlay" id="results-overlay">
+            <div class="empty-overlay">
+                <p>En attente de questions...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="{{ url_for('static', filename='js/overlay.js') }}"></script>
+</body>
+</html>
